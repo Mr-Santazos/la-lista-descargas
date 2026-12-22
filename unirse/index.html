@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b6b4a">
+  <title>Ya está la Lista</title>
+  <meta property="og:title" content="Te han invitado a una lista de la compra">
+  <meta property="og:description" content="Ábrela con la app Ya está la Lista.">
+  <meta property="og:image" content="https://mr-santazos.github.io/la-lista-descargas/unirse/logo.png">
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 18px/1.5 system-ui, sans-serif; background: #eff5f1; color: #14302a; }
+    header { background: #0b6b4a; border-radius: 0 0 2rem 2rem; }
+    header img { display: block; width: min(20rem, 80%); height: auto; margin: 0 auto; }
+    main { max-width: 26rem; margin: 0 auto; padding: 1.5rem; }
+    h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 1.25rem; text-wrap: balance; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+    p { margin: 0 0 1rem; }
+    .button { display: block; padding: .9rem 1rem; border-radius: 2rem; text-align: center; text-decoration: none; font-weight: 700; }
+    .main { background: #ffd23f; color: #14302a; }
+    .second { border: 2px solid currentColor; color: #0b6b4a; }
+    #code { display: block; margin: 0 0 1rem; font: 700 2rem/1.2 ui-monospace, monospace; letter-spacing: .06em; user-select: all; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f1a16; color: #e2ece6; }
+      .second { color: #8fd6b4; }
+    }
+  </style>
+</head>
+<body>
+  <header><img src="logo.png" alt="Ya está la Lista, que todo lo sabe" width="1200" height="673"></header>
+  <main>
+    <h1 id="title">Este enlace de invitación no está completo</h1>
+    <p id="broken">Pide a quien te invitó que te lo mande otra vez.</p>
+    <div id="invite" hidden>
+      <a class="button main" id="open">Abrir en la aplicación</a>
+      <h2>¿Aún no tienes la aplicación?</h2>
+      <p>Descárgala e instálala en tu móvil Android. Después vuelve a esta página y toca «Abrir en la aplicación».</p>
+      <a class="button second" href="https://github.com/Mr-Santazos/la-lista-descargas/releases/latest/download/ya-esta-la-lista.apk">Descargar para Android</a>
+      <h2>¿No se abre?</h2>
+      <p>Entra en la aplicación, toca «Unirme con un código» y escribe este:</p>
+      <strong id="code"></strong>
+    </div>
+  </main>
+  <script>
+    const match = location.search.match(/^\?([A-Z2-9]{8})(?![A-Z0-9])/i);
+    if (match) {
+      const code = match[1].toUpperCase();
+      document.getElementById('title').textContent = 'Te han invitado a una lista de la compra';
+      document.getElementById('broken').hidden = true;
+      document.getElementById('code').textContent = code.slice(0, 4) + '-' + code.slice(4);
+      document.getElementById('open').href = 'lalista://unirse/' + code;
+      document.getElementById('invite').hidden = false;
+    }
+  </script>
+</body>
+</html>
